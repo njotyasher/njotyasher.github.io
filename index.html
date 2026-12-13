@@ -26,6 +26,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="assets/loyalty-film.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/smic-logo.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/stix-hero.webp" />
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,6 +64,7 @@
   <header class="nav" id="top">
     <a href="#top" class="brand" data-cursor="Home" aria-label="Ty Asher, back to top"><span class="brand__orb"></span>TY ASHER<small>AI &amp; Software Developer</small></a>
     <nav class="nav__links" aria-label="Main">
+      <a href="#about" class="ul">About</a>
       <div class="dd">
         <button class="dd__btn" aria-expanded="false" aria-controls="work-menu">Work <span aria-hidden="true">▾</span></button>
         <div class="dd__menu dd__menu--2" id="work-menu" role="menu">
@@ -74,15 +79,16 @@
         </div>
       </div>
       <a href="#services" class="ul">Services</a>
-      <a href="#about" class="ul">About</a>
       <a href="#contact" class="ul">Contact</a>
     </nav>
+    <button class="theme" type="button" aria-label="Switch to light mode" data-cursor="Theme"><span class="theme__rays" aria-hidden="true"></span><span class="theme__orb" aria-hidden="true"></span></button>
     <a href="#contact" class="btn btn--glow nav__cta" data-magnetic data-cursor="Let's talk">Book a project <span class="nav__brief" hidden>0</span></a>
     <button class="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
   <div class="mmenu" aria-hidden="true">
-    <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Book a project</a>
+    <a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Book a project</a>
     <p>WhatsApp <a href="https://wa.me/237681867170" target="_blank" rel="noreferrer">681 867 170</a><br />tyasher37@gmail.com · Douala</p>
+    <button class="theme theme--m" type="button" aria-label="Switch to light mode" data-cursor="Theme"><span class="theme__rays" aria-hidden="true"></span><span class="theme__orb" aria-hidden="true"></span></button>
   </div>
 
   <main>
@@ -93,7 +99,7 @@
         <div class="orb" data-speed="0.8"><i></i><i></i><i></i></div>
         <figure class="float float--a" data-speed="1.6"><img src="assets/loyalty-home.webp" alt="" /></figure>
         <figure class="float float--b" data-speed="2.2"><img src="assets/stix-hero.webp" alt="" /></figure>
-        <figure class="float float--c" data-speed="1.2"><img src="assets/loyalty-admin.webp" alt="" /></figure>
+        <figure class="float float--c" data-speed="1.2"><img src="assets/loyalty-admin.webp" loading="lazy" decoding="async" alt="" /></figure>
       </div>
       <div class="wrap hero__inner">
         <p class="status" data-reveal><span class="pulse"></span>Available for projects · Douala &amp; remote</p>
@@ -108,6 +114,39 @@
         </div>
       </div>
       <a href="#statement" class="scrollcue" data-cursor="Scroll" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- 2 · ABOUT -->
+    <section class="about" id="about">
+      <div class="wrap about__grid">
+        <div class="holo" data-tilt-portrait aria-label="Portrait of Ty Asher">
+          <div class="holo__ring" aria-hidden="true"></div>
+          <div class="holo__frame">
+            <div class="holo__ph" aria-hidden="true"><span>TA</span><i></i></div>
+            <!-- portrait: drop assets/ty-asher.webp here, then set its src below -->
+            <img class="holo__img" alt="Ty Asher Ringnyu Ginti Njo" hidden />
+            <div class="holo__scan" aria-hidden="true"></div>
+            <div class="holo__shine" aria-hidden="true"></div>
+          </div>
+          <span class="holo__badge holo__badge--a">📍 Douala, Cameroon</span>
+          <span class="holo__badge holo__badge--b">🎓 BEng · Data Science &amp; AI</span>
+          <span class="holo__badge holo__badge--c"><span class="pulse"></span>Open to freelance</span>
+        </div>
+        <div class="about__text">
+          <span class="eyebrow" data-reveal>About</span>
+          <h2 class="h2" data-split>Who is <em>building this.</em></h2>
+          <p data-reveal>I'm Ty Asher Ringnyu Ginti Njo, a developer in Douala, Cameroon, studying for a Bachelor of Engineering in Data Science and AI Engineering at Saint Mary’s University Institute.</p>
+          <p data-reveal>Most of what I make starts as somebody's real complaint. A tailor losing sales because customers can't picture themselves in the outfit. A photographer spending a weekend sorting event photos by hand. Students with nowhere to send their laundry.</p>
+          <p data-reveal>The AI work interests me most where it meets things that are local and overlooked: a language with no training data, a shop with no online presence, a payment method the big platforms ignore.</p>
+          <dl class="skills" data-reveal>
+            <div><dt>Languages</dt><dd>Python · JavaScript · TypeScript · HTML &amp; CSS · R · SQL</dd></div>
+            <div><dt>Building with</dt><dd>React · Next.js · Node.js · FastAPI · Supabase · Firebase · Docker · three.js</dd></div>
+            <div><dt>AI &amp; data</dt><dd>Claude API · Face recognition · OCR · Image generation APIs</dd></div>
+            <div><dt>Shipping</dt><dd>GitHub · Vercel · Render · Cloudflare · Mobile Money · EN/FR interfaces</dd></div>
+            <div><dt>Speaks</dt><dd>English · French</dd></div>
+          </dl>
+        </div>
+      </div>
     </section>
 
     <!-- 2 · STATEMENT -->
@@ -130,7 +169,7 @@
             <article class="screen" data-i="0">
               <div class="screen__bar"><i></i><i></i><i></i><span>loyalty-studios.vercel.app</span></div>
               <div class="screen__body screen__body--img"><img src="assets/loyalty-home.webp" alt="Loyalty Studios home page: a film opening that ends on a wall of portrait posters" /></div>
-              <img class="screen__pop" src="assets/loyalty-deposit.webp" alt="Loyalty Studios deposit card with MTN and Orange Money numbers" />
+              <img class="screen__pop" src="assets/loyalty-deposit.webp" loading="lazy" decoding="async" alt="Loyalty Studios deposit card with MTN and Orange Money numbers" />
             </article>
             <!-- 1 STIX -->
             <article class="screen" data-i="1">
@@ -140,10 +179,10 @@
                 <div class="stix__top"><img src="assets/stix-logo.webp" alt="STIX Luxury logo" /><span>EN · FR</span></div>
                 <p class="stix__h">Senator wear,<br /><em>made to stand out.</em></p>
                 <div class="stix__row">
-                  <figure><img src="assets/stix-royal.webp" alt="Royal blue senator outfit" /><figcaption>Royal</figcaption></figure>
-                  <figure><img src="assets/stix-cream.webp" alt="Cream senator outfit" /><figcaption>Cream</figcaption></figure>
-                  <figure><img src="assets/stix-sage.webp" alt="Sage senator outfit" /><figcaption>Sage</figcaption></figure>
-                  <figure><img src="assets/stix-black.webp" alt="Black senator outfit" /><figcaption>Black</figcaption></figure>
+                  <figure><img src="assets/stix-royal.webp" loading="lazy" decoding="async" alt="Royal blue senator outfit" /><figcaption>Royal</figcaption></figure>
+                  <figure><img src="assets/stix-cream.webp" loading="lazy" decoding="async" alt="Cream senator outfit" /><figcaption>Cream</figcaption></figure>
+                  <figure><img src="assets/stix-sage.webp" loading="lazy" decoding="async" alt="Sage senator outfit" /><figcaption>Sage</figcaption></figure>
+                  <figure><img src="assets/stix-black.webp" loading="lazy" decoding="async" alt="Black senator outfit" /><figcaption>Black</figcaption></figure>
                 </div>
                 <span class="stix__try">✦ AI fitting room · try it on</span>
               </div>
@@ -266,39 +305,6 @@
       <div class="marquee" aria-hidden="true"><div class="marquee__track">
         <span>Python</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>FastAPI</span><span>Supabase</span><span>Firebase</span><span>Docker</span><span>GSAP</span><span>Computer vision</span><span>Claude API</span><span>Mobile Money</span><span>EN / FR</span>
       </div></div>
-    </section>
-
-    <!-- 6 · ABOUT -->
-    <section class="about" id="about">
-      <div class="wrap about__grid">
-        <div class="holo" data-tilt-portrait aria-label="Portrait of Ty Asher">
-          <div class="holo__ring" aria-hidden="true"></div>
-          <div class="holo__frame">
-            <div class="holo__ph" aria-hidden="true"><span>TA</span><i></i></div>
-            <!-- portrait: drop assets/ty-asher.webp here, then set its src below -->
-            <img class="holo__img" alt="Ty Asher Ringnyu Ginti Njo" hidden />
-            <div class="holo__scan" aria-hidden="true"></div>
-            <div class="holo__shine" aria-hidden="true"></div>
-          </div>
-          <span class="holo__badge holo__badge--a">📍 Douala, Cameroon</span>
-          <span class="holo__badge holo__badge--b">🎓 BEng · Data Science &amp; AI</span>
-          <span class="holo__badge holo__badge--c"><span class="pulse"></span>Open to freelance</span>
-        </div>
-        <div class="about__text">
-          <span class="eyebrow" data-reveal>About</span>
-          <h2 class="h2" data-split>Who is <em>building this.</em></h2>
-          <p data-reveal>I'm Ty Asher Ringnyu Ginti Njo, a developer in Douala, Cameroon, studying for a Bachelor of Engineering in Data Science and AI Engineering at Saint Mary’s University Institute.</p>
-          <p data-reveal>Most of what I make starts as somebody's real complaint. A tailor losing sales because customers can't picture themselves in the outfit. A photographer spending a weekend sorting event photos by hand. Students with nowhere to send their laundry.</p>
-          <p data-reveal>The AI work interests me most where it meets things that are local and overlooked: a language with no training data, a shop with no online presence, a payment method the big platforms ignore.</p>
-          <dl class="skills" data-reveal>
-            <div><dt>Languages</dt><dd>Python · JavaScript · TypeScript · HTML &amp; CSS · R · SQL</dd></div>
-            <div><dt>Building with</dt><dd>React · Next.js · Node.js · FastAPI · Supabase · Firebase · Docker · three.js</dd></div>
-            <div><dt>AI &amp; data</dt><dd>Claude API · Face recognition · OCR · Image generation APIs</dd></div>
-            <div><dt>Shipping</dt><dd>GitHub · Vercel · Render · Cloudflare · Mobile Money · EN/FR interfaces</dd></div>
-            <div><dt>Speaks</dt><dd>English · French</dd></div>
-          </dl>
-        </div>
-      </div>
     </section>
 
     <!-- 7 · PROCESS -->

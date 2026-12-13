@@ -145,6 +145,26 @@
     times.appendChild(b);
   });
 
+
+  /* ── light / dark switch: the new theme wipes out in a circle from the button ── */
+  const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+  const syncTheme = () => { const light = root.dataset.theme === "light";
+    $$(".theme").forEach((b) => b.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode"));
+    if (meta) meta.content = light ? "#f3f5fb" : "#05070d"; };
+  syncTheme();
+  $$(".theme").forEach((b) => b.addEventListener("click", (e) => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    const apply = () => { root.dataset.theme = next; syncTheme(); try { localStorage.setItem("theme", next); } catch (_) {} };
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || still) { apply(); return; }
+    const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() => {
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: "cubic-bezier(.16,1,.3,1)", pseudoElement: "::view-transition-new(root)" });
+    });
+  }));
+
   /* ── dropdown + mobile menu (keyboard friendly) ── */
   const dd = $(".dd"), ddBtn = $(".dd__btn"), ddMenu = $(".dd__menu");
   const setDD = (open) => {
@@ -252,7 +272,7 @@
     /* ── HOLO DECK: fly through the projects ── */
     const state = { cam: 0 };
     let active = -1;
-    const xOff = (i) => (phone ? 0 : [0, -5, 4, -6, 3, -4, 5, -3][i % 8]);
+    const xOff = (i) => (phone ? 0 : [0, 3, 1, 5, 2, 4, 1, 3][i % 8]);
     const render = () => {
       const cam = state.cam;
       screens.forEach((el, i) => {
